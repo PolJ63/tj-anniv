@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon: A Journey of Us — 1st Anniversary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===================== AUDIO ===================== -->
+<audio id="bgm" loop>
+  <source src="assets/audio/background-music.mp3" type="audio/mpeg">
+</audio>
+<!-- TODO: replace assets/audio/background-music.mp3 with royalty-free 8-bit music.
+     Music only starts after first user interaction (see script.js). -->
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <span class="logo" id="logo">POKÉMON</span>
+    <span class="logo-sub">A JOURNEY OF US</span>
+    <div class="audio-controls">
+      <button id="btn-music" class="icon-btn" aria-label="Toggle background music">&#9835;</button>
+      <button id="btn-sfx" class="icon-btn" aria-label="Toggle sound effects">&#128266;</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SCREEN: OPENING ===================== -->
+<section id="screen-opening" class="screen active" role="region" aria-label="Opening screen">
+  <div class="opening-wrap">
+    <div class="pokeball" id="opening-pokeball" aria-hidden="true">
+      <div class="pb-line"></div>
+      <div class="pb-button"></div>
+    </div>
+    <h1 class="title press-start">POKÉMON<br>A JOURNEY OF US</h1>
+    <p class="tagline">One Year Down, A Lifetime of Adventures to Go!</p>
+    <p class="quote">"Every great adventure starts with two hearts."</p>
+
+    <div class="grass" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hearts" id="opening-hearts" aria-hidden="true"></div>
+
+    <nav class="main-menu" role="navigation">
+      <button class="menu-btn" id="btn-newgame">NEW GAME</button>
+      <button class="menu-btn" id="btn-continue">CONTINUE</button>
+      <button class="menu-btn" id="btn-about">ABOUT OUR ADVENTURE</button>
+    </nav>
+    <p class="press-start" id="press-start">PRESS START</p>
+  </div>
+</section>
+
+<!-- ===================== SCREEN: PROFESSOR ===================== -->
+<section id="screen-professor" class="screen" role="region" aria-label="Professor's message">
+  <div class="dialogue-box">
+    <div class="prof-portrait" aria-hidden="true">🧪</div>
+    <div class="dialogue-text" id="prof-dialogue"></div>
+    <button class="menu-btn" id="btn-lets-begin">LET'S BEGIN!</button>
+  </div>
+</section>
+
+<!-- ===================== SCREEN: ABOUT ===================== -->
+<section id="screen-about" class="screen" role="region" aria-label="About our adventure">
+  <div class="panel about-panel">
+    <h2 class="panel-title press-start">ABOUT OUR ADVENTURE</h2>
+    <p class="about-text">
+      This little game is our first anniversary gift to each other.<br><br>
+      Eight badges. Eight memories. One year of choosing each other, every single day.<br><br>
+      Collect every badge, answer the Love Quest, and open the final envelope at Indigo Plateau.
+    </p>
+    <button class="menu-btn" id="btn-about-back">BACK TO TITLE</button>
+  </div>
+</section>
+
+<!-- ===================== SCREEN: WORLD MAP ===================== -->
+<section id="screen-map" class="screen" role="region" aria-label="Adventure map">
+  <h2 class="map-title press-start">OUR ADVENTURE MAP</h2>
+  <div class="world-map" id="world-map" role="application" aria-label="Interactive map of locations"></div>
+  <div id="map-nav"></div>
+  <p class="map-hint">Tap a town to visit. No forced order — wander freely.</p>
+</section>
+
+<!-- ===================== SCREEN: LOCATION ===================== -->
+<section id="screen-location" class="screen" role="region" aria-label="Location detail">
+  <div class="location-panel panel">
+    <h3 class="loc-title press-start" id="loc-title">TOWN</h3>
+    <div class="loc-scene" id="loc-scene"></div>
+    <p class="loc-intro" id="loc-intro"></p>
+    <div class="loc-photos" id="loc-photos"></div>
+    <p class="loc-message" id="loc-message"></p>
+    <button class="menu-btn" id="btn-map-back">BACK TO MAP</button>
+  </div>
+</section>
+
+<!-- ===================== SCREEN: MEMORY DEX ===================== -->
+<section id="screen-dex" class="screen" role="region" aria-label="Memory Pokédex">
+  <h2 class="panel-title press-start">OUR MEMORY DEX</h2>
+  <div class="dex-grid" id="dex-grid"></div>
+  <button class="menu-btn" id="btn-dex-back">BACK TO MAP</button>
+</section>
+
+<!-- ===================== SCREEN: TRAINERS ===================== -->
+<section id="screen-trainers" class="screen" role="region" aria-label="Trainer profiles">
+  <h2 class="panel-title press-start">TRAINER PROFILES</h2>
+  <div class="trainer-grid" id="trainer-grid"></div>
+  <p class="team-line press-start">DIFFERENT TRAINERS, ONE INCREDIBLE TEAM.</p>
+  <button class="menu-btn" id="btn-trainers-back">BACK TO MAP</button>
+</section>
+
+<!-- ===================== SCREEN: GYM / BADGES ===================== -->
+<section id="screen-badges" class="screen" role="region" aria-label="Anniversary badges">
+  <h2 class="panel-title press-start">EIGHT ANNIVERSARY BADGES</h2>
+  <div class="badge-grid" id="badge-grid"></div>
+  <p class="badge-count" id="badge-count">0 / 8 collected</p>
+  <button class="menu-btn" id="btn-badges-back">BACK TO MAP</button>
+</section>
+
+<!-- ===================== SCREEN: WHO'S THAT POKÉMON ===================== -->
+<section id="screen-whos" class="screen" role="region" aria-label="Who's that Pokémon game">
+  <h2 class="panel-title press-start">WHO'S THAT POKÉMON?</h2>
+  <div class="whos-stage">
+    <div class="silhouette" id="whos-silhouette"></div>
+    <p class="whos-question">Who's that Pokémon?</p>
+    <button class="menu-btn" id="btn-reveal">REVEAL!</button>
+    <p class="whos-reveal" id="whos-reveal"></p>
+    <button class="menu-btn hidden" id="btn-replay">PLAY AGAIN</button>
+  </div>
+  <button class="menu-btn" id="btn-whos-back">BACK TO MAP</button>
+</section>
+
+<!-- ===================== SCREEN: LOVE QUEST ===================== -->
+<section id="screen-quiz" class="screen" role="region" aria-label="Love Quest quiz">
+  <h2 class="panel-title press-start">LOVE QUEST</h2>
+  <p class="quiz-sub">How well do you know us? Five questions, four choices each.</p>
+  <div class="quiz-box" id="quiz-box"></div>
+  <button class="menu-btn hidden" id="btn-quiz-restart">TRY AGAIN</button>
+  <button class="menu-btn" id="btn-quiz-back">BACK TO MAP</button>
+</section>
+
+<!-- ===================== SCREEN: FINAL / HALL OF FAME ===================== -->
+<section id="screen-final" class="screen" role="region" aria-label="Final destination">
+  <div class="hall-wrap">
+    <div class="hall-sky" id="hall-sky"></div>
+    <h2 class="hall-title press-start" id="hall-title">CONGRATULATIONS, TRAINER!</h2>
+    <p class="hall-text" id="hall-text"></p>
+    <button class="menu-btn" id="btn-open-gift">OPEN YOUR ANNIVERSARY GIFT</button>
+    <button class="menu-btn" id="btn-final-back">BACK TO MAP</button>
+  </div>
+</section>
+
+<!-- ===================== SCREEN: LOVE LETTER ===================== -->
+<section id="screen-letter" class="screen" role="region" aria-label="Secret love letter">
+  <div class="letter-stage" id="letter-stage">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the anniversary envelope">
+      <div class="env-top"></div>
+      <div class="env-body">
+        <div class="env-flap"></div>
+        <div class="env-letter" id="env-letter"></div>
+      </div>
+    </div>
+    <div class="letter-opened hidden" id="letter-opened">
+      <div class="letter-paper" id="letter-paper"></div>
+      <button class="menu-btn" id="btn-letter-close">CLOSE LETTER</button>
+    </div>
+    <div class="hearts" id="letter-hearts"></div>
+  </div>
+</section>
+
+<!-- ===================== EASTER EGG: HIDDEN POKÉ BALL ===================== -->
+<div class="egg-pokeball" id="egg-pokeball" role="button" tabindex="0" aria-label="Hidden surprise"></div>
+
+<!-- ===================== EASTER EGG: PIKACHU ===================== -->
+<div class="egg-pikachu" id="egg-pikachu" role="button" tabindex="0" aria-label="Cute electric friend">⚡</div>
+
+<!-- ===================== TOAST / TRANSITION ===================== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="pixel-transition" id="pixel-transition" aria-hidden="true"></div>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged memory photo">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">×</button>
+  <img id="lightbox-img" src="" alt="Memory photo">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
